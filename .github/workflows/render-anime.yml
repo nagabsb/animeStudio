@@ -1,0 +1,73 @@
+name: Render animeStudio video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Production folder under production/'
+        required: false
+        default: 'minta-diajarin'
+  push:
+    paths:
+      - 'production/**'
+      - '.github/workflows/render-anime.yml'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.8.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install render tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin fontconfig
+      - name: Build production documents
+        env:
+          PROJECT: ${{ github.event.inputs.project || 'minta-diajarin' }}
+        run: pnpm exec tsx "production/$PROJECT/build.ts"
+      - name: Validate documents
+        env:
+          PROJECT: ${{ github.event.inputs.project || 'minta-diajarin' }}
+        run: |
+          cd "production/$PROJECT/out"
+          for f in *.toon.json *.scene.json *.sequence.json; do
+            [ -f "$f" ] || continue
+            echo "Validating $f"
+            pnpm --dir ../../../ exec tsx packages/cli/src/bin.ts validate "$PWD/$f"
+          done
+      - name: Debug scenes
+        env:
+          PROJECT: ${{ github.event.inputs.project || 'minta-diajarin' }}
+        run: |
+          cd "production/$PROJECT/out"
+          for f in *.scene.json *.sequence.json; do
+            [ -f "$f" ] || continue
+            echo "Debugging $f"
+            pnpm --dir ../../../ exec tsx packages/cli/src/bin.ts debug "$PWD/$f"
+          done
+      - name: Render MP4
+        env:
+          PROJECT: ${{ github.event.inputs.project || 'minta-diajarin' }}
+        run: |
+          cd "production/$PROJECT/out"
+          pnpm --dir ../../../ exec tsx packages/cli/src/bin.ts video "minta-diajarin.sequence.json" -o "${PROJECT}.mp4" --width 1080 --height 1920 --fps 30 --workers 2 --crf 14
+      - name: Verify MP4
+        env:
+          PROJECT: ${{ github.event.inputs.project || 'minta-diajarin' }}
+        run: |
+          f="production/$PROJECT/out/$PROJECT.mp4"
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate,pix_fmt,codec_name -of default=nw=1 "$f"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of default=nw=1:nk=1 "$f")" = yuv420p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.project || 'minta-diajarin' }}-animestudio-mp4
+          path: production/${{ github.event.inputs.project || 'minta-diajarin' }}/out/${{ github.event.inputs.project || 'minta-diajarin' }}.mp4
+          retention-days: 14
