@@ -51,7 +51,7 @@ const base = (actors: any[], extra: ActionDef[] = []) => [
 
 const scenes: Record<string, SceneDoc> = {};
 scenes.s1 = scene("s1", 6, "kamar", [{ id: "raka", character: "raka", x: 540, y: 1500, scale: 0.95 }], [
-  ...base([{ id: "raka" }]), pose(0.1, "raka", "curious"), say(0.2, "raka", "Lo udah hafal semua pujian yang pernah lo kirim.", 2.4), say(2.8, "raka", "Dan lo masih bingung kenapa dia nggak pernah nanya balik.", 2.6),
+  ...base([{ id: "raka" }]), pose(0.1, "raka", "surprised"), say(0.2, "raka", "Lo udah hafal semua pujian yang pernah lo kirim.", 2.4), say(2.8, "raka", "Dan lo masih bingung kenapa dia nggak pernah nanya balik.", 2.6),
 ]);
 scenes.s2 = scene("s2", 10, "siang", [{ id: "raka", character: "raka", x: 350, y: 1500, scale: 0.95 }], [
   ...base([{ id: "raka" }]), pose(0.1, "raka", "annoyed"), say(0.2, "raka", "Lo bilang dia cantik. Dibales makasih. Lo bilang suaranya enak didengar. Dibales makasih.", 5.0), say(5.4, "raka", "Lo bilang dia beda dari yang lain. Dibales makasih. Habis itu garing.", 4.1),
@@ -60,7 +60,7 @@ scenes.s3 = scene("s3", 6, "kafe", [{ id: "sinta", character: "sinta", x: 650, y
   ...base([{ id: "sinta" }, { id: "raka" }]), look(0.1, "raka", "sinta"), pose(0.1, "sinta", "happy"), say(0.2, "raka", "Ada satu kalimat yang bikin dia inget lo lama.", 2.7), say(3.1, "raka", "Dan itu bukan pujian.", 1.7),
 ]);
 scenes.s4 = scene("s4", 11, "pantry", [{ id: "raka", character: "raka", x: 500, y: 1500, scale: 0.95 }], [
-  ...base([{ id: "raka" }]), pose(0.1, "raka", "curious"), say(0.2, "raka", "Cek dulu dia jago apa. Masak, foto, main gitar.", 3.9), say(4.4, "raka", "Terus kirim gini. Punyaku selalu lembek, rahasianya apa sih?", 5.7),
+  ...base([{ id: "raka" }]), pose(0.1, "raka", "surprised"), say(0.2, "raka", "Cek dulu dia jago apa. Masak, foto, main gitar.", 3.9), say(4.4, "raka", "Terus kirim gini. Punyaku selalu lembek, rahasianya apa sih?", 5.7),
 ]);
 scenes.s5 = scene("s5", 10, "kamar", [{ id: "dimas", character: "dimas", x: 540, y: 1500, scale: 0.95 }], [
   ...base([{ id: "dimas" }]), pose(0.1, "dimas", "determined"), say(0.2, "dimas", "Perhatiin tiga hal. Dia jelasin panjang? Dia seneng diajarin.", 4.1), say(4.6, "dimas", "Dia bales singkat? Dia sopan, bukan tertarik. Dia nggak bales? Jangan kirim lagi.", 5.0),
