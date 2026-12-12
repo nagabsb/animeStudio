@@ -58,7 +58,7 @@ jobs:
           PROJECT: ${{ github.event.inputs.project || 'minta-diajarin' }}
         run: |
           cd "production/$PROJECT/out"
-          pnpm --dir ../../../ exec tsx packages/cli/src/bin.ts video "minta-diajarin.sequence.json" -o "${PROJECT}.mp4" --width 1080 --height 1920 --fps 30 --workers 2 --crf 14
+          pnpm --dir ../../../ exec tsx packages/cli/src/bin.ts video "./minta-diajarin.sequence.json" -o "${PROJECT}.mp4" --width 1080 --height 1920 --fps 30 --workers 2 --crf 14
       - name: Verify MP4
         env:
           PROJECT: ${{ github.event.inputs.project || 'minta-diajarin' }}
