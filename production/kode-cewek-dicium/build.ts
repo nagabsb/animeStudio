@@ -31,15 +31,15 @@ const look = (at: number, actor: string, target: string): ActionDef => ({ at, ac
 
 const lines = [
   { id: "01", bg: "kafe", text: "Cewek ngasih kode mau dicium, kamu sadar nggak?", actor: "raka", at: 0.25, pose: "surprised", actors: [{ id: "raka", character: "raka", x: 350 }, { id: "sinta", character: "sinta", x: 760 }] },
-  { id: "02", bg: "kafe", text: "Kodenya bukan kata-kata, tapi gerakan matanya.", actor: "raka", at: 0.25, pose: "curious", actors: [{ id: "raka", character: "raka", x: 350 }, { id: "sinta", character: "sinta", x: 760 }] },
+  { id: "02", bg: "kafe", text: "Kodenya bukan kata-kata, tapi gerakan matanya.", actor: "raka", at: 0.25, pose: "surprised", actors: [{ id: "raka", character: "raka", x: 350 }, { id: "sinta", character: "sinta", x: 760 }] },
   { id: "03", bg: "taman", text: "Dia udah natap kamu lama, kok kamu malah salah tingkah?", actor: "raka", at: 0.25, pose: "annoyed", actors: [{ id: "raka", character: "raka", x: 360 }, { id: "sinta", character: "sinta", x: 740 }] },
   { id: "04", bg: "halte", text: "Momen kayak gini jangan langsung kamu anggap pasti.", actor: "raka", at: 0.25, pose: "calm", actors: [{ id: "raka", character: "raka", x: 540 }, { id: "sinta", character: "sinta", x: 820 }] },
   { id: "05", bg: "taman", text: "Pertama, dia menatap satu mata, pindah ke mata satunya.", actor: "raka", at: 0.25, pose: "serene", actors: [{ id: "raka", character: "raka", x: 360 }, { id: "sinta", character: "sinta", x: 700 }] },
-  { id: "06", bg: "taman", text: "Kedua, tatapannya turun sebentar ke bibir.", actor: "raka", at: 0.25, pose: "curious", actors: [{ id: "raka", character: "raka", x: 360 }, { id: "sinta", character: "sinta", x: 700 }] },
-  { id: "07", bg: "atap", text: "Itu bisa jadi tanda dia nyaman dan tertarik, tapi bukan izin otomatis.", actor: "raka", at: 0.25, pose: "serious", actors: [{ id: "raka", character: "raka", x: 350 }, { id: "sinta", character: "sinta", x: 750 }] },
+  { id: "06", bg: "taman", text: "Kedua, tatapannya turun sebentar ke bibir.", actor: "raka", at: 0.25, pose: "surprised", actors: [{ id: "raka", character: "raka", x: 360 }, { id: "sinta", character: "sinta", x: 700 }] },
+  { id: "07", bg: "atap", text: "Itu bisa jadi tanda dia nyaman dan tertarik, tapi bukan izin otomatis.", actor: "raka", at: 0.25, pose: "determined", actors: [{ id: "raka", character: "raka", x: 350 }, { id: "sinta", character: "sinta", x: 750 }] },
   { id: "08", bg: "kafe", text: "Jangan main tebak-tebakan. Tanyakan dengan santai.", actor: "raka", at: 0.25, pose: "calm", actors: [{ id: "raka", character: "raka", x: 360 }, { id: "sinta", character: "sinta", x: 740 }] },
   { id: "09", bg: "kafe", text: "Kamu boleh aku cium?", actor: "raka", at: 0.25, pose: "calm", actors: [{ id: "raka", character: "raka", x: 420 }, { id: "sinta", character: "sinta", x: 660 }] },
-  { id: "10", bg: "halte", text: "Kalau dia mundur atau bilang tidak, hormati dan berhenti.", actor: "raka", at: 0.25, pose: "serious", actors: [{ id: "raka", character: "raka", x: 350 }, { id: "sinta", character: "sinta", x: 760 }] },
+  { id: "10", bg: "halte", text: "Kalau dia mundur atau bilang tidak, hormati dan berhenti.", actor: "raka", at: 0.25, pose: "determined", actors: [{ id: "raka", character: "raka", x: 350 }, { id: "sinta", character: "sinta", x: 760 }] },
   { id: "11", bg: "atap", text: "Simpan ini buat belajar membaca kode saat PDKT.", actor: "raka", at: 0.25, pose: "happy", actors: [{ id: "raka", character: "raka", x: 430 }, { id: "sinta", character: "sinta", x: 700 }] },
 ];
 const scenes: Record<string, SceneDoc> = {};
